@@ -137,9 +137,9 @@ func returnLoanThenDeleteMemberWithoutLoans(ctx context.Context, client *ent.Cli
 	memberToDelete, err := client.Member.
 		Query().
 		Where(
-			member.EmailEQ("no-loans@example.com"),
 			member.Not(member.HasLoans()),
 		).
+		Order(member.ByID()).
 		First(ctx)
 	if err != nil {
 		return fmt.Errorf("find member without loans to delete: %w", err)

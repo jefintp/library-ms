@@ -81,7 +81,7 @@ The application connects to PostgreSQL and creates or updates the Ent schema bef
 
 Sample data is inserted in a transaction **only if all four tables are empty**: authors, books, members, and loans. It includes multiple authors, books, and members, plus active, overdue, and returned loans. If any table already contains data, seeding is skipped.
 
-The final example returns an active loan and deletes the sample member `no-loans@example.com` if that member has no loans. This changes the database. To replay all examples with the original sample records, use an empty database.
+The seed data includes a member with no loan history. The final example returns an active loan, selects the first member with no loan records (ordered by ID), and deletes that member. If multiple members have no loans, only the one with the lowest ID is deleted. To replay the examples from the original sample state, use an empty database.
 
 ## Examples printed
 

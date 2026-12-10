@@ -103,7 +103,7 @@ func seedData(ctx context.Context, client *ent.Client) (retErr error) {
 		{name: "Jefin", email: "jefin@example.com"},
 		{name: "Ada Lovelace", email: "ada@example.com"},
 		{name: "Grace Hopper", email: "grace@example.com"},
-		{name: "No Loan Member", email: "no-loans@example.com"},
+		{name: "Mike", email: "no-loans@example.com"},
 	}
 	members := make(map[string]*ent.Member, len(memberSpecs))
 	for _, spec := range memberSpecs {
